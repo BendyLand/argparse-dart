@@ -1,0 +1,14 @@
+name: argparse
+description: A basic argument parser for CLI applications.
+version: 0.0.1
+
+environment:
+  sdk: ^3.10.3
+
+# Add regular dependencies here.
+dependencies:
+  args: ^2.7.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6
