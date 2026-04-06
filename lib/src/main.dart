@@ -2,7 +2,13 @@ import 'dart:math';
 
 // ignore_for_file: type_literal_in_constant_pattern
 
-final class Parser {
+/// Flags which can be registered on their own to enable certain parser behaviors.
+/// This mixin can be used to customize the tokens that the parser will look for to handle them. 
+mixin EmbeddedFlags {
+  static const String extras = "%EXTRAS%";
+}
+
+final class Parser with EmbeddedFlags {
   final Map<String, dynamic> _parsed = {};
   final Map<String, Type?> _types = {};
   final Map<String, String> _registered = {};
@@ -26,7 +32,7 @@ final class Parser {
 
   void parse(List<String> args) {
     for (int i = 0; i < args.length; i++) {
-      if (args[i] == "--") {
+      if (args[i] == "--" || args[i] == EmbeddedFlags.extras) {
         _extrasAllowed = true;
         continue;
       }
